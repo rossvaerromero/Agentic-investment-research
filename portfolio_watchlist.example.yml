@@ -1,0 +1,14 @@
+# Watchlist template
+# Copy this file to portfolio_watchlist.yml and add your own tickers.
+# This .example file is safe to commit; portfolio_watchlist.yml is gitignored.
+
+watchlist:
+  # Equities under consideration
+  - {ticker: "AAPL",    name: "Apple Inc",          sector: "Technology",   reason: "Quality compounder"}
+  - {ticker: "MSFT",    name: "Microsoft Corp",     sector: "Technology",   reason: "Cloud growth"}
+  - {ticker: "YPF",     name: "YPF SA ADR",         sector: "Energy",       reason: "EM value play"}
+  - {ticker: "EQNR.OL", name: "Equinor ASA",        sector: "Energy",       reason: "Nordic energy"}
+
+  # ETFs under consideration
+  - {ticker: "IWDA.AS", name: "iShares MSCI World", sector: "Global ETF",   reason: "Core diversification"}
+  - {ticker: "VEA",     name: "Vanguard Dev Markets", sector: "Global ETF", reason: "ex-US exposure"}

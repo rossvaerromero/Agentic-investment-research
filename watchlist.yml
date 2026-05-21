@@ -1,0 +1,315 @@
+# watchlist.yml — declarative source configuration
+# Edit this file to add/remove tickers, series, feeds.
+# Run:  python fetch.py --group daily | weekly | hourly
+#
+# Coverage maps to "Data Sources Master List" (~/Desktop/Data List.pdf)
+# Sections 1.1-1.7 (structured) + 2.6 (RSS news).
+
+yfinance:
+  daily:
+    # ── §1.1 Global Indices ──────────────────────────────────────
+    indices:
+      # USA
+      - {ticker: "^GSPC",     name: "S&P 500"}
+      - {ticker: "^IXIC",     name: "NASDAQ Composite"}
+      - {ticker: "^DJI",      name: "Dow Jones"}
+      - {ticker: "^RUT",      name: "Russell 2000"}
+      - {ticker: "^W5000",    name: "Wilshire 5000"}
+      - {ticker: "^VIX",      name: "Volatility Index"}
+      # Europe
+      - {ticker: "^FTSE",     name: "UK FTSE 100"}
+      - {ticker: "^GDAXI",    name: "Germany DAX"}
+      - {ticker: "^FCHI",     name: "France CAC 40"}
+      - {ticker: "^IBEX",     name: "Spain IBEX 35"}
+      - {ticker: "FTSEMIB.MI", name: "Italy FTSE MIB"}
+      - {ticker: "^AEX",      name: "Netherlands AEX"}
+      - {ticker: "^SSMI",     name: "Switzerland SMI"}
+      - {ticker: "^BFX",      name: "Belgium BEL 20"}
+      - {ticker: "^STOXX50E", name: "Euro Stoxx 50"}
+      - {ticker: "^STOXX",    name: "Euro Stoxx 600"}
+      - {ticker: "OSEBX.OL",  name: "Norway Oslo Bors"}
+      - {ticker: "^OMX",      name: "Sweden Stockholm OMX"}
+      - {ticker: "^OMXC25",   name: "Denmark Copenhagen"}
+      - {ticker: "^OMXH25",   name: "Finland Helsinki"}
+      - {ticker: "^ATX",      name: "Austria ATX"}
+      - {ticker: "PSI20.LS",  name: "Portugal PSI 20"}
+      - {ticker: "WIG20.WA",  name: "Poland WIG20"}
+      - {ticker: "^PX",       name: "Czech PX"}
+      # Asia
+      - {ticker: "^N225",     name: "Japan Nikkei 225"}
+      - {ticker: "^TPX",      name: "Japan TOPIX"}
+      - {ticker: "^HSI",      name: "Hong Kong Hang Seng"}
+      - {ticker: "000001.SS", name: "China Shanghai"}
+      - {ticker: "399001.SZ", name: "China Shenzhen"}
+      - {ticker: "^AXJO",     name: "Australia ASX 200"}
+      - {ticker: "^NSEI",     name: "India Nifty 50"}
+      - {ticker: "^BSESN",    name: "India BSE Sensex"}
+      - {ticker: "^KS11",     name: "South Korea KOSPI"}
+      - {ticker: "^TWII",     name: "Taiwan Weighted"}
+      - {ticker: "^STI",      name: "Singapore STI"}
+      - {ticker: "^KLSE",     name: "Malaysia KLSE"}
+      - {ticker: "^SET.BK",   name: "Thailand SET"}
+      # Emerging
+      - {ticker: "^BVSP",     name: "Brazil Bovespa"}
+      - {ticker: "^MXX",      name: "Mexico IPC"}
+      - {ticker: "^MERV",     name: "Argentina Merval"}
+      - {ticker: "^IPSA",     name: "Chile IPSA"}
+      - {ticker: "^JKSE",     name: "Indonesia JKSE"}
+      - {ticker: "^XU100",    name: "Turkey BIST 100"}
+      - {ticker: "^TA125.TA", name: "Israel TA-125"}
+      - {ticker: "^JN0U.JO",  name: "South Africa Top 40"}
+      # Global ETF proxies
+      - {ticker: "ACWI",      name: "MSCI All World"}
+      - {ticker: "EEM",       name: "Emerging Markets ETF"}
+      - {ticker: "VEA",       name: "Developed Markets ex-US"}
+      - {ticker: "VWO",       name: "Vanguard Emerging"}
+
+    # ── §1.3 Currencies ──────────────────────────────────────────
+    fx:
+      # Major
+      - {ticker: "EURUSD=X",  name: "Euro/Dollar"}
+      - {ticker: "GBPUSD=X",  name: "Pound/Dollar"}
+      - {ticker: "USDJPY=X",  name: "Dollar/Yen"}
+      - {ticker: "USDCHF=X",  name: "Dollar/Swiss"}
+      - {ticker: "AUDUSD=X",  name: "Australian/Dollar"}
+      - {ticker: "USDCAD=X",  name: "Dollar/Canadian"}
+      - {ticker: "NZDUSD=X",  name: "NZ/Dollar"}
+      - {ticker: "DX-Y.NYB",  name: "Dollar Index"}
+      # European cross
+      - {ticker: "EURGBP=X",  name: "Euro/Pound"}
+      - {ticker: "EURCHF=X",  name: "Euro/Swiss"}
+      - {ticker: "EURSEK=X",  name: "Euro/Swedish"}
+      - {ticker: "EURNOK=X",  name: "Euro/Norwegian"}
+      - {ticker: "EURDKK=X",  name: "Euro/Danish"}
+      - {ticker: "EURPLN=X",  name: "Euro/Polish"}
+      - {ticker: "EURHUF=X",  name: "Euro/Hungarian"}
+      - {ticker: "EURCZK=X",  name: "Euro/Czech"}
+      - {ticker: "USDNOK=X",  name: "Dollar/Norwegian"}
+      - {ticker: "USDSEK=X",  name: "Dollar/Swedish"}
+      # EM
+      - {ticker: "USDBRL=X",  name: "Dollar/Brazilian"}
+      - {ticker: "USDMXN=X",  name: "Dollar/Mexican"}
+      - {ticker: "USDARS=X",  name: "Dollar/Argentine"}
+      - {ticker: "USDCNY=X",  name: "Dollar/Chinese"}
+      - {ticker: "USDINR=X",  name: "Dollar/Indian"}
+      - {ticker: "USDRUB=X",  name: "Dollar/Russian"}
+      - {ticker: "USDTRY=X",  name: "Dollar/Turkish"}
+      - {ticker: "USDZAR=X",  name: "Dollar/South African"}
+      - {ticker: "USDKRW=X",  name: "Dollar/Korean"}
+      - {ticker: "USDSGD=X",  name: "Dollar/Singapore"}
+      - {ticker: "USDIDR=X",  name: "Dollar/Indonesian"}
+      - {ticker: "USDCLP=X",  name: "Dollar/Chilean"}
+      - {ticker: "USDCOP=X",  name: "Dollar/Colombian"}
+
+    # ── §1.2 Commodities ─────────────────────────────────────────
+    commodities:
+      # Energy
+      - {ticker: "CL=F",      name: "WTI Crude"}
+      - {ticker: "BZ=F",      name: "Brent Crude"}
+      - {ticker: "NG=F",      name: "Natural Gas"}
+      - {ticker: "HO=F",      name: "Heating Oil"}
+      - {ticker: "RB=F",      name: "Gasoline"}
+      - {ticker: "UNG",       name: "Natural Gas ETF"}
+      # Metals
+      - {ticker: "GC=F",      name: "Gold"}
+      - {ticker: "SI=F",      name: "Silver"}
+      - {ticker: "PL=F",      name: "Platinum"}
+      - {ticker: "PA=F",      name: "Palladium"}
+      - {ticker: "HG=F",      name: "Copper"}
+      - {ticker: "ALI=F",     name: "Aluminium"}
+      # Agriculture
+      - {ticker: "ZW=F",      name: "Wheat"}
+      - {ticker: "ZC=F",      name: "Corn"}
+      - {ticker: "ZS=F",      name: "Soybeans"}
+      - {ticker: "CC=F",      name: "Cocoa"}
+      - {ticker: "KC=F",      name: "Coffee"}
+      - {ticker: "CT=F",      name: "Cotton"}
+      - {ticker: "SB=F",      name: "Sugar"}
+      - {ticker: "OJ=F",      name: "Orange Juice"}
+      - {ticker: "LE=F",      name: "Live Cattle"}
+      - {ticker: "LBS=F",     name: "Lumber"}
+      # Broad
+      - {ticker: "GSG",       name: "iShares Commodities"}
+      - {ticker: "DJP",       name: "Bloomberg Commodity"}
+      - {ticker: "PDBC",      name: "Invesco Commodities"}
+
+    # ── §1.4 Fixed Income / Bonds ────────────────────────────────
+    bonds:
+      # US Treasury
+      - {ticker: "^TNX",      name: "10yr Treasury Yield"}
+      - {ticker: "^TYX",      name: "30yr Treasury Yield"}
+      - {ticker: "^FVX",      name: "5yr Treasury Yield"}
+      - {ticker: "^IRX",      name: "3mo T-Bill"}
+      - {ticker: "TLT",       name: "20yr+ ETF"}
+      - {ticker: "IEF",       name: "7-10yr ETF"}
+      - {ticker: "SHY",       name: "1-3yr ETF"}
+      - {ticker: "TIP",       name: "Inflation Protected"}
+      # Corporate
+      - {ticker: "LQD",       name: "Investment Grade"}
+      - {ticker: "HYG",       name: "High Yield"}
+      - {ticker: "JNK",       name: "High Yield Alt"}
+      # Global
+      - {ticker: "EMB",       name: "EM Bonds USD"}
+      - {ticker: "EMLC",      name: "EM Bonds Local"}
+      # European
+      - {ticker: "IBTE.L",    name: "German Bund ETF"}
+      - {ticker: "IEGE.L",    name: "European Govt ETF"}
+      - {ticker: "IEAC.L",    name: "European Corp ETF"}
+
+    # ── §1.5 Global Sector ETFs ──────────────────────────────────
+    sectors:
+      # Energy
+      - {ticker: "XLE",       name: "US Energy"}
+      - {ticker: "IXC",       name: "Global Energy"}
+      # Financials
+      - {ticker: "XLF",       name: "US Financials"}
+      - {ticker: "IXG",       name: "Global Financials"}
+      # Technology
+      - {ticker: "XLK",       name: "US Technology"}
+      - {ticker: "IXN",       name: "Global Technology"}
+      # Healthcare
+      - {ticker: "XLV",       name: "US Healthcare"}
+      - {ticker: "IXJ",       name: "Global Healthcare"}
+      # Materials
+      - {ticker: "XLB",       name: "US Materials"}
+      - {ticker: "MXI",       name: "Global Materials"}
+      # Industrials
+      - {ticker: "XLI",       name: "US Industrials"}
+      - {ticker: "EXI",       name: "Global Industrials"}
+      # Consumer Staples
+      - {ticker: "XLP",       name: "US Staples"}
+      - {ticker: "KXI",       name: "Global Staples"}
+      # Consumer Discretionary
+      - {ticker: "XLY",       name: "US Discretionary"}
+      - {ticker: "RXI",       name: "Global Discretionary"}
+      # Utilities
+      - {ticker: "XLU",       name: "US Utilities"}
+      - {ticker: "JXI",       name: "Global Utilities"}
+      # Real Estate
+      - {ticker: "XLRE",      name: "US Real Estate"}
+      - {ticker: "IFGL",      name: "Global Real Estate"}
+      # Themes
+      - {ticker: "IYZ",       name: "US Telecom"}
+      - {ticker: "BOAT",      name: "Global Shipping"}
+      - {ticker: "ICLN",      name: "Clean Energy"}
+      - {ticker: "ITA",       name: "US Aerospace Defence"}
+      - {ticker: "KBE",       name: "US Banks"}
+      - {ticker: "EUFN",      name: "European Financials"}
+
+    # ── Personal portfolio + watchlist tickers ───────────────────
+    # Sourced from portfolio.yml + portfolio_watchlist.yml.
+    # VEA, VWO, GC=F deliberately omitted here — already in indices/commodities.
+    personal:
+      - {ticker: "SXR8.DE",   name: "iShares S&P 500 (Xetra)"}
+      - {ticker: "SXRV.DE",   name: "iShares NASDAQ 100 (Xetra)"}
+      - {ticker: "GLD",       name: "SPDR Gold ETF"}
+      - {ticker: "BOTZ",      name: "Global Robotics & AI ETF"}
+      - {ticker: "AIQ",       name: "Global AI & Tech ETF"}
+      - {ticker: "YPF",       name: "YPF SA ADR"}
+      - {ticker: "GGAL",      name: "Grupo Galicia ADR"}
+      - {ticker: "BMA",       name: "Banco Macro ADR"}
+      - {ticker: "IWDA.AS",   name: "iShares MSCI World (Amsterdam)"}
+      - {ticker: "EQNR.OL",   name: "Equinor (Oslo)"}
+      - {ticker: "AKRBP.OL",  name: "Aker BP (Oslo)"}
+
+# ── §1.7 Macro Data — FRED Series ──────────────────────────────
+fred:
+  daily:
+    # US Rates (daily updated)
+    - {series_id: "FEDFUNDS",         name: "Fed Funds Rate"}
+    - {series_id: "T10Y2Y",           name: "Yield Curve Spread"}
+    - {series_id: "T10YIE",           name: "10yr Inflation Expectation"}
+    # Global FX (daily)
+    - {series_id: "DEXUSEU",          name: "EUR/USD Rate"}
+    - {series_id: "DEXJPUS",          name: "JPY/USD Rate"}
+    - {series_id: "DEXCHUS",          name: "CNY/USD Rate"}
+    - {series_id: "DCOILWTICO",       name: "WTI Oil Price"}
+    # GOLDAMGBD228NLBM discontinued by FRED — using yfinance GC=F instead
+    # Credit spreads (daily)
+    - {series_id: "BAMLH0A0HYM2",     name: "High Yield Spread"}
+    - {series_id: "BAMLC0A0CM",       name: "Investment Grade Spread"}
+    # US Labour (weekly initial claims)
+    - {series_id: "ICSA",             name: "Initial Jobless Claims"}
+  weekly:
+    # US Inflation (monthly)
+    - {series_id: "CPIAUCSL",         name: "CPI All Items"}
+    - {series_id: "CPILFESL",         name: "Core CPI"}
+    - {series_id: "PCEPI",            name: "PCE Inflation"}
+    # US Growth (quarterly)
+    - {series_id: "GDP",              name: "GDP Nominal"}
+    - {series_id: "GDPC1",            name: "Real GDP"}
+    - {series_id: "INDPRO",           name: "Industrial Production"}
+    # US Labour (monthly)
+    - {series_id: "UNRATE",           name: "Unemployment Rate"}
+    - {series_id: "PAYEMS",           name: "Nonfarm Payrolls"}
+    # US Money (monthly)
+    - {series_id: "M2SL",             name: "M2 Money Supply"}
+    - {series_id: "BOGMBASE",         name: "Monetary Base"}
+    # US Housing (monthly)
+    - {series_id: "CSUSHPISA",        name: "Case-Shiller Home Price"}
+    - {series_id: "HOUST",            name: "Housing Starts"}
+    # US Consumer & Business (monthly)
+    - {series_id: "UMCSENT",          name: "Consumer Sentiment"}
+    - {series_id: "ISRATIO",          name: "Inventory/Sales Ratio"}
+
+# ── Phase 2 (no fetcher built yet — schema reserved) ──────────
+coingecko:
+  daily:
+    top_n: 100
+    extras: [fear_greed, dominance]
+
+# ── §2.6 News — Global RSS Feeds ──────────────────────────────
+rss:
+  hourly:
+    # Global English
+    - {name: "reuters_business", url: "https://feeds.reuters.com/reuters/businessNews",       lang: "en"}
+    - {name: "bloomberg",        url: "https://feeds.bloomberg.com/markets/news.rss",          lang: "en"}
+    - {name: "ft_markets",       url: "https://ft.com/markets?format=rss",                    lang: "en"}
+    - {name: "wsj_markets",      url: "https://feeds.content.dowjones.io/public/rss/mktNews", lang: "en"}
+    - {name: "economist",        url: "https://www.economist.com/latest/rss.xml",             lang: "en"}
+    - {name: "cnbc_markets",     url: "https://www.cnbc.com/id/10000664/device/rss/rss.html", lang: "en"}
+    - {name: "marketwatch",      url: "https://feeds.marketwatch.com/marketwatch/topstories", lang: "en"}
+    - {name: "seeking_alpha",    url: "https://seekingalpha.com/feed.xml",                    lang: "en"}
+    - {name: "investopedia",     url: "https://www.investopedia.com/feedbuilder/feed/getfeed",lang: "en"}
+    # USA
+    - {name: "nyt_business",     url: "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml", lang: "en"}
+    - {name: "cnbc_finance",     url: "https://www.cnbc.com/id/10001147/device/rss/rss.html", lang: "en"}
+    # Europe
+    - {name: "euronews_business",url: "https://www.euronews.com/rss?format=mrss&level=theme&name=business", lang: "en"}
+    - {name: "politico_economy", url: "https://www.politico.eu/rss",                          lang: "en"}
+    # UK
+    - {name: "bbc_business",     url: "https://feeds.bbci.co.uk/news/business/rss.xml",       lang: "en"}
+    - {name: "guardian_business",url: "https://www.theguardian.com/uk/business/rss",          lang: "en"}
+    - {name: "telegraph_finance",url: "https://www.telegraph.co.uk/finance/rss.xml",          lang: "en"}
+    # Germany
+    - {name: "handelsblatt",     url: "https://www.handelsblatt.com/contentexport/feed/themen/finanzen", lang: "de"}
+    - {name: "faz_wirtschaft",   url: "https://www.faz.net/rss/aktuell/wirtschaft",           lang: "de"}
+    - {name: "spiegel_wirtschaft", url: "https://www.spiegel.de/wirtschaft/index.rss",        lang: "de"}
+    # France
+    - {name: "lemonde_economie", url: "https://www.lemonde.fr/economie/rss_full.xml",         lang: "fr"}
+    - {name: "lesechos",         url: "https://www.lesechos.fr/rss/rss_une.xml",              lang: "fr"}
+    # Spain
+    - {name: "el_economista",    url: "https://www.eleconomista.es/rss/rss-mercados.php",     lang: "es"}
+    - {name: "expansion",        url: "https://e00-expansion.uecdn.es/rss/mercados.xml",      lang: "es"}
+    - {name: "elpais_economia",  url: "https://elpais.com/rss/elpais/economia.xml",           lang: "es"}
+    - {name: "cinco_dias",       url: "https://cincodias.elpais.com/seccion/rss/mercados/",   lang: "es"}
+    # Italy
+    - {name: "ilsole24ore",      url: "https://www.ilsole24ore.com/rss/finanza-e-mercati.xml",lang: "it"}
+    - {name: "corriere_economia",url: "https://xml2.corriereobjects.it/rss/economia.xml",     lang: "it"}
+    # Nordic
+    - {name: "dagens_industri",  url: "https://www.di.se/rss",                                lang: "sv"}
+    - {name: "borsen",           url: "https://borsen.dk/rss",                                lang: "da"}
+    # Asia
+    - {name: "nikkei_asia",      url: "https://asia.nikkei.com/rss/feed/nar",                 lang: "en"}
+    - {name: "scmp",             url: "https://www.scmp.com/rss/91/feed",                     lang: "en"}
+    # Academic
+    - {name: "ssrn_finance",     url: "https://www.ssrn.com/rss/topics/topFinancialEcon.xml", lang: "en"}
+
+firecrawl:
+  weekly:
+    # Investor letters (§2.1) — 5 domains × 40 page cap = 200/week, leaves 300/month buffer
+    - {domain: "oaktreecapital.com",    url: "https://www.oaktreecapital.com/insights",                 depth: 2}
+    - {domain: "gmo.com",               url: "https://www.gmo.com/americas/research-library/",          depth: 2}
+    - {domain: "berkshirehathaway.com", url: "https://www.berkshirehathaway.com/",                      depth: 1}
+    - {domain: "bridgewater.com",       url: "https://www.bridgewater.com/research-library",            depth: 2}
+    - {domain: "franklintempleton.com", url: "https://www.franklintempleton.com/en-us/insights",        depth: 2}

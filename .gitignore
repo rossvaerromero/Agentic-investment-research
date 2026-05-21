@@ -1,0 +1,38 @@
+# Personal config
+.env
+portfolio.yml
+principles.yml
+portfolio_watchlist.yml
+
+# Build plan (per spec — kept local)
+PLAN.md
+
+# Generated screening output
+reports/screening/
+
+# Data (lives in investment-data/ — these patterns kept in case any
+# legacy paths get recreated under v2/)
+data/
+raw_data/
+backups/
+inbox/
+logs/
+
+# Generated reports
+reports/data_audit.json
+reports/research/*.pdf
+reports/research/*.md
+reports/briefings/*.md
+reports/screening/*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.Python
+env/
+venv/
+.DS_Store
+
+# Session context for Claude (local-only, not shipped)
+CLAUDE.md

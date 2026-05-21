@@ -1,0 +1,54 @@
+# Firm Configuration
+#
+# Everything firm-specific lives here. Code reads it via `cfg.FIRM`.
+# Fork this and edit `name`, `short_name`, etc. to deploy as a different firm.
+
+name: "Romero Capital Research"
+short_name: "RCR"
+director: "C. Romero"
+tagline: "Independent Equity Research"
+founded: "2025"
+
+research:
+  default_depth: "full"          # "quick" | "standard" | "full"
+  max_cost_per_run: 2.00         # USD; coordinator wraps up at 90% of this
+  cost_soft_limit_pct: 0.90      # at this fraction, coordinator gets "wrap up" nudge
+  base_currency: "USD"
+  default_horizon: "medium"      # "short" | "medium" | "long"
+
+report:
+  style: "director_briefing"     # tone for the final PDF
+  output_format: "pdf"
+  include_cover_page: true
+  include_citation_appendix: true
+  include_valuation_football_field: true
+  include_dcf_sensitivity: true
+  include_peer_comp_table: true
+
+models:
+  coordinator: "claude-opus-4-6"
+  agents:      "claude-sonnet-4-6"
+  senior:      "claude-opus-4-6"
+  compress:    "claude-haiku-4-5-20251001"
+
+# Coordinator can choose to skip specialists not relevant to the question.
+# This list tells it which six are available to call. Add or remove freely.
+specialists:
+  - name: "fundamentals_analyst"
+    description: "Business quality, margins, ROIC, FCF, capital allocation"
+  - name: "valuation_analyst"
+    description: "Multiples, peer comps, DCF inputs, price target ranges"
+  - name: "macro_analyst"
+    description: "Cycle position, rates, inflation, sector tailwinds/headwinds"
+  - name: "sentiment_analyst"
+    description: "News flow, narrative state, catalyst proximity"
+  - name: "risk_analyst"
+    description: "Bear case, downside quantification, risk taxonomy"
+  - name: "knowledge_analyst"
+    description: "Framework citations (Buffett, Graham, Dalio, CFA) from ChromaDB"
+
+data:
+  # The actual shared data location is read from SHARED_DATA_DIR in .env
+  # (defaults to ../investment-data, sibling of this repo). This field
+  # is informational only; config.py does not read it.
+  shared_data_dir: "../investment-data"

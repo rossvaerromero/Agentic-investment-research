@@ -1,0 +1,32 @@
+# portfolio.example.yml — template for portfolio.yml
+#
+# Copy this to portfolio.yml and fill in your real holdings.
+# portfolio.yml is gitignored; this template is committed so the format is
+# version-controlled.
+#
+# Schema (per entry):
+#   ticker          string   yfinance ticker, CoinGecko-style ID (BTC-USD), or
+#                            cash placeholder (e.g. NOK-CASH, EUR-CASH)
+#   name            string   human-readable label
+#   category        string   free-form bucket: Cash, US Equity ETF, Crypto,
+#                            Nordic Equity, EM Equity, Bond, etc.
+#   broker          string   where it's held: Nordnet, Revolut, Binance, IBKR ...
+#   quantity        number   shares / coins / units owned. For cash, use 1.
+#   cost_basis_usd  number   what you paid in USD. For cash, the actual balance.
+#                            Set 0 if unknown — valuation script will treat
+#                            unrealized P&L as N/A for that line.
+#
+# Tickers in this file with extension .DE / .L / .OL / .AS / etc. will be
+# fetched automatically once added to watchlist.yml under yfinance.daily.personal.
+# Crypto tickers (BTC-USD, ETH-USD, ...) are tracked via the CoinGecko fetcher
+# and need no entry in watchlist.yml.
+
+portfolio:
+  # ── Cash ─────────────────────────────────────────────────────
+  - {ticker: "USD-CASH", name: "Brokerage Cash",   category: "Cash",          broker: "ExampleBroker", quantity: 1, cost_basis_usd: 0.00}
+
+  # ── ETFs ─────────────────────────────────────────────────────
+  - {ticker: "VOO",      name: "Vanguard S&P 500", category: "US Equity ETF", broker: "ExampleBroker", quantity: 0, cost_basis_usd: 0.00}
+
+  # ── Crypto ───────────────────────────────────────────────────
+  - {ticker: "BTC-USD",  name: "Bitcoin",          category: "Crypto",        broker: "ExampleExchange", quantity: 0, cost_basis_usd: 0.00}

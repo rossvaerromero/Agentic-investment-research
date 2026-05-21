@@ -1,0 +1,30 @@
+# Core data layer
+pandas>=2.0
+chromadb>=0.4
+sentence-transformers>=2.2
+
+# File I/O — PDFs, books, spreadsheets, scraped HTML
+pypdf>=3.0
+ebooklib>=0.18
+openpyxl>=3.1            # pandas .xlsx backend
+xlrd<2.0                 # legacy .xls reader (Shiller CAPE file)
+beautifulsoup4>=4.12
+lxml>=4.9                # bs4 preferred parser backend
+
+# Fetchers
+yfinance>=0.2.40
+fredapi>=0.5.2
+feedparser>=6.0
+requests>=2.31
+tenacity>=8.2
+
+# Config / utilities
+python-dotenv>=1.0
+pyyaml>=6.0
+tqdm>=4.65
+
+# LLM + structured output + reports
+anthropic>=0.40
+pydantic>=2.5
+markdown>=3.5
+reportlab>=4.0
